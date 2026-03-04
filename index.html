@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Future</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+}
+
+body{
+  background:black;
+  overflow:hidden;
+  color:white;
+}
+
+/* ===== MATRIX RAIN CANVAS ===== */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;
+  width:100%;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:2;
+}
+
+nav h2{
+  color:#00ffff;
+  text-shadow:0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:40px;
+}
+
+nav ul li{
+  cursor:pointer;
+  transition:0.3s;
+}
+
+nav ul li:hover{
+  color:#ff00ff;
+  text-shadow:0 0 15px #ff00ff;
+}
+
+/* ===== HERO SECTION ===== */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+
+/* Glitch Title */
+.glitch{
+  font-size:4rem;
+  font-weight:900;
+  color:white;
+  position:relative;
+  text-shadow:
+    0 0 5px #0ff,
+    0 0 10px #0ff,
+    0 0 20px #ff00ff;
+  animation:flicker 2s infinite alternate;
+}
+
+@keyframes flicker{
+  0%{opacity:1;}
+  50%{opacity:0.85;}
+  100%{opacity:1;}
+}
+
+.hero p{
+  margin-top:20px;
+  opacity:0.8;
+  font-size:1.1rem;
+}
+
+/* Neon Buttons */
+.btn{
+  margin-top:40px;
+  padding:15px 50px;
+  border:2px solid #00ffff;
+  background:transparent;
+  color:#00ffff;
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  transition:0.3s;
+  box-shadow:0 0 10px #00ffff, inset 0 0 10px #00ffff;
+}
+
+.btn:hover{
+  background:#00ffff;
+  color:black;
+  box-shadow:0 0 25px #00ffff, 0 0 50px #00ffff;
+  transform:scale(1.1);
+}
+
+/* Scroll Indicator */
+.scroll-down{
+  position:absolute;
+  bottom:30px;
+  font-size:0.9rem;
+  animation:bounce 1.5s infinite;
+  color:#ff00ff;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(10px);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .glitch{font-size:2.5rem;}
+  nav{padding:20px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<nav>
+  <h2>NEON-X</h2>
+  <ul>
+    <li>Home</li>
+    <li>City</li>
+    <li>Contact</li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1 class="glitch">WELCOME TO 2099</h1>
+  <p>The future is neon. The city is alive.</p>
+  <button class="btn">Enter The Grid</button>
+  <div class="scroll-down">▼ SCROLL ▼</div>
+</section>
+
+<script>
+/* ===== MATRIX RAIN EFFECT ===== */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01アカサタナハマヤラワABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let x = 0; x < columns; x++){
+  drops[x] = 1;
+}
+
+function draw(){
+  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#00ffff";
+  ctx.font = fontSize + "px monospace";
+
+  for(let i = 0; i < drops.length; i++){
+    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if(drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 35);
+
+/* Resize Fix */
+window.addEventListener("resize",()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
